@@ -53,8 +53,7 @@
 	min-height: 0;
 	box-sizing: border-box;
 	object-fit: contain;
-	background-color: var(--offwhite);
-	
+	padding: .5rem;
 }
 
 .lightboxContent {
@@ -89,7 +88,7 @@
 .lightItemFront,
 .lightItemBack {
 	position: absolute;
-	background: var(--offwhite);
+	background: white;
 	padding: 1%;
 	box-sizing: border-box;
 	justify-content: center;
@@ -101,6 +100,7 @@
 	transform-style: preserve-3D;
 	height: 100%;
 	max-height: 100%;
+	border-radius: 2rem;
 }
 
 .card {

@@ -42,6 +42,12 @@ body {
 	width: 100%;
 	box-sizing: border-box;
 	height: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+main{
+	width: 62%;
 }
 
 .content {
@@ -74,3 +80,8 @@ body {
 	border-radius: 1rem;
 }
 
+@media screen and (max-width: 600px){
+	main{
+		width: unset;
+	}
+}

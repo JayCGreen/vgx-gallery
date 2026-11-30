@@ -7,7 +7,8 @@ import { X, Repeat } from "@deemlol/next-icons";
 
 export default function Lightbox({ items, index, setIndex }) {
     //const [lightboxIndex, setIndex] = useState(index);
-    const [showInfo, setShowInfo] = useState(-1)
+    const [showInfo, setShowInfo] = useState(-1);
+    const [position, setPosition] = useState(0);
     //const post = items[index]
     /*
     useEffect(()=>{
@@ -20,10 +21,18 @@ export default function Lightbox({ items, index, setIndex }) {
     console.log("collecion is", items[index]?.collections)
     useEffect(() => {
         function handSwipe(e) {
-            console.log("hit with the swipe", e)
+            console.log("hit with the swipe", document.getElementsByClassName("activeImg")[0])
+            var change = e.target.scrollTop;
+            if (position > change){
+                setIndex(index-1)
+            }
+            else{
+                setIndex(index+1)
+            }
+            setPosition(change)
         }
         console.log("hey am I seen")
-        document.getElementsByClassName("lightScroller")[0]?.addEventListener("scroll", handSwipe)
+        document.getElementById("lightScroller")?.addEventListener("scrollend", handSwipe)
         document.getElementsByClassName("activeImg")[0]?.scrollIntoView();
 
         /*
@@ -45,7 +54,7 @@ export default function Lightbox({ items, index, setIndex }) {
     return (<>
         {index != undefined ? <div className={style.lightbox}>
 
-            <div className={style.lightScroller}>
+            <div className={style.lightScroller} id="lightScroller">
                 {items.map((post, i) => (
                     <div key={`lb_${post.postId}`} className={`${style.lightboxContent} ${i == index ? "activeImg" : ""}`} style={{ "--i": i }}>
                         <div className={`${style.lightItem} ${showInfo == i ? style.lightItemFlip : ""}`}>

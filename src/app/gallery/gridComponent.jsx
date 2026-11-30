@@ -18,40 +18,43 @@ export default function GridComponent() {
     var groupByYear = {};
     useEffect(() => {
         async function fetchData() {
-            var items = await grabPieces();
-            console.log(items)
-            //10 being the amount I pull at once
-            if (items.length >= pageSize) {
-                setPageCap(pageCap + 1);
+                var items = await grabPieces();
+                console.log(items)
+                //10 being the amount I pull at once
+                if (items.length >= pageSize) {
+                    setPageCap(pageCap + 1);
 
-            }
-            else{
-                setIsLoading(false);
-            }
-            var currVis = gallery.concat(items);
-
-            setGallery(currVis)
-
-            currVis.forEach((el) => {
-                if (!el) {
-                    return
-                }
-                //get the year,
-                var year = new Date(el.createdDate).getFullYear();
-                if (groupByYear[year]) {
-                    groupByYear[year].push(el)
                 }
                 else {
-                    groupByYear[year] = [el];
+                    setIsLoading(false);
                 }
-            })
+                var currVis = gallery.concat(items);
+
+                setGallery(currVis)
+
+                currVis.forEach((el) => {
+                    if (!el) {
+                        return
+                    }
+                    //get the year,
+                    var year = new Date(el.createdDate).getFullYear();
+                    if (groupByYear[year]) {
+                        groupByYear[year].push(el)
+                    }
+                    else {
+                        groupByYear[year] = [el];
+                    }
+                })
+            
         }
         fetchData().then(() => {
             setGroupedGallery(groupByYear)
         })
 
-        var gallerySection = document.body
-        document.addEventListener("scrollend", handleScroll)
+        var gallerySection = document.body;
+
+        document.addEventListener("scrollend", handleScroll);
+
         console.log("oi see this", gallerySection.scrollHeight, gallerySection.clientHeight, gallerySection.scrollTop)
 
         //handleScroll()
@@ -66,6 +69,15 @@ export default function GridComponent() {
         return () => { document.removeEventListener("scrollend", handleScroll); }
     }, [pageIndex])
     console.log("pageinfo", pageIndex, pageCap)
+
+    useEffect(() => {
+        console.log("hello again")
+        if (gallery && gallIndex == gallery.length - 3) {
+            setPageIndex(pageIndex + 1);
+            console.log("Hey we got hit")
+        }
+    }, [gallIndex])
+
 
     /*
     console.log("everything rerun?")
