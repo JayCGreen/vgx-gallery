@@ -33,7 +33,7 @@ export default function Lightbox({ items, index, setIndex }) {
         }
         console.log("hey am I seen")
         document.getElementById("lightScroller")?.addEventListener("scrollend", handSwipe)
-        document.getElementsByClassName("activeImg")[0]?.scrollIntoView();
+        //document.getElementsByClassName("activeImg")[0]?.scrollIntoView();
 
         /*
         const ctx = document.getElementById("canvasTest")?.getContext("2d");
