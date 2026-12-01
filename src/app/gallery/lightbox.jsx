@@ -32,7 +32,7 @@ export default function Lightbox({ items, index, setIndex }) {
 
         }
         if (!position && position !== 0){
-            document.getElementsByClassName("activeImg")[0]?.scrollIntoView({ behavior: "smooth" });
+            document.getElementsByClassName("activeImg")[0]?.scrollIntoView({ behavior: "instant" });
         }
         document.getElementById("lightScroller")?.addEventListener("scrollend", handSwipe)
 
