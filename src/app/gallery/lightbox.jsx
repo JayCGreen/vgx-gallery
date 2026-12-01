@@ -31,8 +31,9 @@ export default function Lightbox({ items, index, setIndex }) {
             setPosition(change)
 
         }
-        document.getElementsByClassName("activeImg")[0]?.scrollIntoView({ behavior: "instant" });
-
+        if (!position && position !== 0){
+            document.getElementsByClassName("activeImg")[0]?.scrollIntoView({ behavior: "smooth" });
+        }
         document.getElementById("lightScroller")?.addEventListener("scrollend", handSwipe)
 
 
@@ -76,7 +77,7 @@ export default function Lightbox({ items, index, setIndex }) {
                                             <button style={{ borderRadius: 100, display: "flex", justifyContent: "center", padding: "2px" }} onClick={() => {
                                                 setIndex()
                                                 setPosition()
-                                                }}> <X /></button>
+                                            }}> <X /></button>
                                         </div>
 
                                     </div> : null}
