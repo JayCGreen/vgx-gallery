@@ -25,7 +25,6 @@ export const metadata = {
 export default async function RootLayout({ children }) {
 
     var cookieJar = await cookies();
-    console.log(cookieJar.get("accessAge"))
 
     return (<html>
         <head>

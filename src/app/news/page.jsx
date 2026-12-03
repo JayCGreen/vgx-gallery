@@ -1,8 +1,10 @@
 'use client'
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation"
 
 
 export default function NewsPanel() {
+    const searchParams = useSearchParams();
     const [articles, setArticles] = useState([]);
     const [groupedArticles, setGroupedArticles] = useState({})
     const [newsPage, setNewsPage] = useState(0);
@@ -33,6 +35,7 @@ export default function NewsPanel() {
             setGroupedArticles(groupByYear)
         })
     }, [newsPage])
+    //console.log("newsPage be", articles)
 
     return (
         <div>
@@ -40,8 +43,11 @@ export default function NewsPanel() {
                 articles.length ?
                     <ul>
                         {articles.map((el) => (
-                            <li>
-                                <h4>{el.title}</h4>
+                            <li key={`newsArticle${el.newsId}`}>
+                                <a href={`news/${el.slug}`}>
+                                    <h4>{el.title}</h4>
+                                    <h5>{el.subtitle}</h5>
+                                </a>
                             </li>
                         ))}
                     </ul>
@@ -51,7 +57,7 @@ export default function NewsPanel() {
     )
 
     async function grabArticles() {
-        var f = await fetch(`actions/articles?limit=10&offset=${pageIndex * 10}${searchParams.get("c") ? "&c=" + searchParams.get("c") : ""}`);
+        var f = await fetch(`actions/articles?limit=10&offset=${newsPage * 10}${searchParams.get("c") ? "&c=" + searchParams.get("c") : ""}`);
         var dataList = await f.json();
         return Promise.all(dataList.posts.map(async (el) => {
             //if theres a cover

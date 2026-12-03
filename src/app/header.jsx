@@ -4,6 +4,7 @@ import NavMenu from "./navMenu";
 import style from "./navMenu.module.css";
 import {X,  Menu } from "@deemlol/next-icons";
 import { useState } from "react";
+//import Image from "next/image";
 
 export default function Header() {
     const [collapseMenu, setCollapseMenu] = useState(true);
@@ -11,7 +12,7 @@ export default function Header() {
         <div className={style.header}>
             <div style={{ alignSelf: "center", display: "flex", alignItems: "center" }}>
                 <a href="/" className={style.link} style={{ width: "100%", display: "flex", alignItems: "center", textDecoration: "none", justifyContent: "center" }}>
-                    <img src="./icon.png" style={{ height: "5vh" }}></img>
+                    <img src="/icon.png" style={{ height: "5vh" }}></img>
                 </a>
             </div>
             <button className={style.collapseButton} onClick={() => setCollapseMenu(!collapseMenu)}><Menu /></button>
