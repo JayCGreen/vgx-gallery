@@ -59,6 +59,7 @@ export default function NewsPanel() {
                 var url = await fetch(`actions/media?id=${el.r2CoverId}`).then((res) => res.blob()).then((b) => URL.createObjectURL(b));
                 return { ...el, source: url }
             }
+            return el;
         }))
     }
 }
