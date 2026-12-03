@@ -11,7 +11,7 @@ export default function Landing() {
             desc: "Browse All"
         },
         {
-            route: "/",
+            route: "/news",
             label: "News",
             desc: "See recent news regarding Vndergraphx"
         }
@@ -50,7 +50,7 @@ export default function Landing() {
                     <li key={el.route} className="mainMenuItem">
                         <a href={el.route} style={{ whiteSpace: "pre", color: "var(--background)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                             <div>
-                                <h3 style={{ color: "var(--accent2)", display: "flex", alignItems: "center", gap: "1%" }}>{iconGrabber(el.label)} <strong>{el.label}</strong></h3>
+                                <h3 style={{ color: "var(--accent2)", display: "flex", alignItems: "center", gap: "1%", letterSpacing: ".2rem" }}>{iconGrabber(el.label)} <strong>{el.label}</strong></h3>
                                 <p style={{ whiteSpace: "pre" }} className="menuItemDesc">
                                     {"\t" + el.desc}
                                 </p>

@@ -1,10 +1,64 @@
-export default function NewsPanel(){
-    return(
+'use client'
+import { useState, useEffect } from "react";
+
+
+export default function NewsPanel() {
+    const [articles, setArticles] = useState([]);
+    const [groupedArticles, setGroupedArticles] = useState({})
+    const [newsPage, setNewsPage] = useState(0);
+    const pageSize = 10;
+    var groupByYear = {};
+    useEffect(() => {
+        async function fetchData() {
+            var items = await grabArticles();
+            var currVis = articles.concat(items);
+
+            setArticles(currVis)
+
+            currVis.forEach((el) => {
+                if (!el) {
+                    return
+                }
+                //get the year,
+                var year = new Date(el.postDate).getFullYear();
+                if (groupByYear[year]) {
+                    groupByYear[year].push(el)
+                }
+                else {
+                    groupByYear[year] = [el];
+                }
+            })
+        }
+        fetchData().then(() => {
+            setGroupedArticles(groupByYear)
+        })
+    }, [newsPage])
+
+    return (
         <div>
-            <h3>News</h3>
-            <ul>
-                
-            </ul>
+            {
+                articles.length ?
+                    <ul>
+                        {articles.map((el) => (
+                            <li>
+                                <h4>{el.title}</h4>
+                            </li>
+                        ))}
+                    </ul>
+                    : <h4>No news articles at this time</h4>
+            }
         </div>
     )
+
+    async function grabArticles() {
+        var f = await fetch(`actions/articles?limit=10&offset=${pageIndex * 10}${searchParams.get("c") ? "&c=" + searchParams.get("c") : ""}`);
+        var dataList = await f.json();
+        return Promise.all(dataList.posts.map(async (el) => {
+            //if theres a cover
+            if (el.r2CoverId) {
+                var url = await fetch(`actions/media?id=${el.r2CoverId}`).then((res) => res.blob()).then((b) => URL.createObjectURL(b));
+                return { ...el, source: url }
+            }
+        }))
+    }
 }

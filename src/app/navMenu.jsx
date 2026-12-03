@@ -11,6 +11,10 @@ export default function NavMenu({collapse, mobileMenu}){
             label: "Home"
         },
         {
+            route: "/news",
+            label: "News"
+        },
+        {
             route:"/gallery",
             label: "Gallery"
         },
