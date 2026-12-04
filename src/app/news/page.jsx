@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation";
+import style from "./news.module.css"
 
 
 export default function NewsPanel() {
@@ -38,22 +39,24 @@ export default function NewsPanel() {
     //console.log("newsPage be", articles)
 
     return (
-        <div>
+        <main>
             {
                 articles.length ?
-                    <ul>
+                    <ul className={style.articleList}>
                         {articles.map((el) => (
                             <li key={`newsArticle${el.newsId}`} >
-                                <a href={`news/${el.slug}`} style={{display: "block"}}>
-                                    <h4>{el.title}</h4>
+                                <a className={style.articleItem} href={`news/${el.slug}`} >
+                                    <h3 style={{margin: 0}}>{el.title}</h3>
+                                    <span style={{fontSize:"12px"}}>{new Date(el.postDate).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"})}</span>
                                     <h5>{el.subtitle}</h5>
                                 </a>
+                                <hr></hr>
                             </li>
                         ))}
                     </ul>
                     : <h4>No news articles at this time</h4>
             }
-        </div>
+        </main>
     )
 
     async function grabArticles() {

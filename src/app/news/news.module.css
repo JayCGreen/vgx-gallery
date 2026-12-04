@@ -1,0 +1,14 @@
+.articleItem{
+    text-decoration: none;
+    width: 100%;
+    color: #444;
+}
+
+.articleList{
+    list-style: none;
+    padding: unset;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
