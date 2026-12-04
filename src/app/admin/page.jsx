@@ -3,10 +3,10 @@ export default function AdminPanel(){
         <div>
             <ul>
                 <li>
-                    <a>New Post</a>
+                    <a href="/upload">New Post</a>
                 </li>
                 <li>
-                    <a>New Announcement</a>
+                    <a href="/scribe">New Announcement</a>
                 </li>
                 <li>
                     <a>Edit Posts</a>

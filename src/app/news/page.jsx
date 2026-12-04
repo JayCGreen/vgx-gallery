@@ -43,8 +43,8 @@ export default function NewsPanel() {
                 articles.length ?
                     <ul>
                         {articles.map((el) => (
-                            <li key={`newsArticle${el.newsId}`}>
-                                <a href={`news/${el.slug}`}>
+                            <li key={`newsArticle${el.newsId}`} >
+                                <a href={`news/${el.slug}`} style={{display: "block"}}>
                                     <h4>{el.title}</h4>
                                     <h5>{el.subtitle}</h5>
                                 </a>
