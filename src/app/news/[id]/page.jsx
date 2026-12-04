@@ -7,11 +7,11 @@ export default async function ArticlePage({params}){
         "SELECT * FROM News WHERE slug = ?"
     ).bind(id).run()).results[0];
     console.log(id, article)
-    return (<div>
+    return (<main>
         <h5>{new Date(article.postDate.split(" ")[0]).toDateString()}</h5>
         <h3>{article.title}</h3>
         <h4>{article.subtitle}</h4>
-        <span dangerouslySetInnerHTML={{__html: article.body}} style={{whiteSpace: "pre"}}>
+        <span dangerouslySetInnerHTML={{__html: article.body}} style={{whiteSpace: "pre-wrap"}}>
         </span>
-    </div>)
+    </main>)
 }
