@@ -45,10 +45,12 @@ export default function NewsPanel() {
                     <ul className={style.articleList}>
                         {articles.map((el) => (
                             <li key={`newsArticle${el.newsId}`} >
-                                <a className={style.articleItem} href={`news/${el.slug}`} >
-                                    <h3 style={{margin: 0}}>{el.title}</h3>
-                                    <span style={{fontSize:"12px"}}>{new Date(el.postDate).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"})}</span>
-                                    <h5>{el.subtitle}</h5>
+                                <a href={`news/${el.slug}`}  style={{textDecoration: "none"}}>
+                                    <div className={style.articleItem}>
+                                        <h3 style={{ margin: 0 }}>{el.title}</h3>
+                                        <span style={{ fontSize: "12px" }}>{new Date(el.postDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                                        <h5>{el.subtitle}</h5>
+                                    </div>
                                 </a>
                                 <hr></hr>
                             </li>

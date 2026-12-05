@@ -9,16 +9,15 @@ export async function GET(request) {
 
     function filterPosts(c, offset, limit) {
         var query = "SELECT * FROM News ";
-        /*
         if (c) {
             query += `JOIN CollectionPosts ON CollectionPosts.post = Posts.postId WHERE CollectionPosts.collection=${c} `;
         }
         //something for the tags
-        query += `ORDER BY julianday(Posts.createdDate) DESC`;
+        query += `ORDER BY julianday(News.postDate) DESC`;
         if (limit && offset) {
             query += ` LIMIT ${limit} OFFSET ${offset}`
         }
-        */
+        
 
 
         return query;
