@@ -33,7 +33,7 @@
 	flex-direction: row;
 }
 
-.topControls button{
+.topControls button {
 	background: var(--accent1);
 	border: none;
 	color: var(--offwhite);
@@ -53,7 +53,6 @@
 	min-height: 0;
 	box-sizing: border-box;
 	object-fit: contain;
-	padding: .5rem;
 }
 
 .lightboxContent {
@@ -100,7 +99,6 @@
 	transform-style: preserve-3D;
 	height: 100%;
 	max-height: 100%;
-	border-radius: 2rem;
 }
 
 .card {
@@ -109,6 +107,7 @@
 
 .lightItemFront {
 	--w: width;
+	padding: 0;
 }
 
 .lightItemBack {
@@ -119,7 +118,7 @@
 	justify-content: space-between;
 }
 
-.lightItemBack .postInfo{
+.lightItemBack .postInfo {
 	width: 100%;
 	height: 100%;
 	justify-content: space-between;
@@ -127,24 +126,35 @@
 
 .lightItemFlip {
 	transform: rotateY(180deg);
-	
+
 }
 
 .postInfo {
 
 	max-width: 100%;
-	padding: 1%;
 	box-sizing: border-box;
-	font-family: 'Indie Flower', cursive;
-	display:flex;
+
+	display: flex;
 	flex-direction: column;
 	gap: 3%;
 }
-.postInfo p{
+
+.postInfo p {
 	height: 100%;
 }
 
-.postInfo button{
+.postControls {
+	padding: 3% 1%;
+	display: flex;
+	align-items: center;
+	text-align: center;
+	text-justify: center;
+	width: 100%;
+	gap: 2%;
+	box-sizing: border-box;
+}
+
+.postControls button {
 	border: var(--offblack) 2px solid;
 	border-radius: 50px;
 	background: var(--offblack);

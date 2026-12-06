@@ -9,6 +9,7 @@ export default function GridComponent() {
     const searchParams = useSearchParams();
     const [gallIndex, setIndex] = useState();
     const [gallery, setGallery] = useState([]);
+    const [fullGallerySize, setFullGallerySize] = useState()
     const [pageIndex, setPageIndex] = useState(0);
     const [pageCap, setPageCap] = useState(0);
     const [groupedGallery, setGroupedGallery] = useState({})
@@ -18,34 +19,37 @@ export default function GridComponent() {
     var groupByYear = {};
     useEffect(() => {
         async function fetchData() {
-                var items = await grabPieces();
-                console.log(items)
-                //10 being the amount I pull at once
-                if (items.length >= pageSize) {
-                    setPageCap(pageCap + 1);
+            var fullSize = await getGallerySize();
+            console.log("fullSize is", fullSize)
+            setFullGallerySize(fullSize.count)
+            var items = await grabPieces();
+            console.log(items)
+            //10 being the amount I pull at once
+            if (items.length >= pageSize) {
+                setPageCap(pageCap + 1);
 
+            }
+            else {
+                setIsLoading(false);
+            }
+            var currVis = gallery.concat(items);
+
+            setGallery(currVis)
+
+            currVis.forEach((el) => {
+                if (!el) {
+                    return
+                }
+                //get the year,
+                var year = new Date(el.createdDate).getFullYear();
+                if (groupByYear[year]) {
+                    groupByYear[year].push(el)
                 }
                 else {
-                    setIsLoading(false);
+                    groupByYear[year] = [el];
                 }
-                var currVis = gallery.concat(items);
+            })
 
-                setGallery(currVis)
-
-                currVis.forEach((el) => {
-                    if (!el) {
-                        return
-                    }
-                    //get the year,
-                    var year = new Date(el.createdDate).getFullYear();
-                    if (groupByYear[year]) {
-                        groupByYear[year].push(el)
-                    }
-                    else {
-                        groupByYear[year] = [el];
-                    }
-                })
-            
         }
         fetchData().then(() => {
             setGroupedGallery(groupByYear)
@@ -101,6 +105,13 @@ export default function GridComponent() {
         }))
     }
 
+    async function getGallerySize() {
+        var f = await fetch(`actions/galleryStats?${searchParams.get("c") ? "&c=" + searchParams.get("c") : ""}`);
+        var dataList = await f.json();
+        console.log("DL is", dataList)
+        return dataList;
+    }
+
     return (
         <>
 
@@ -121,7 +132,7 @@ export default function GridComponent() {
             </section>))
             }
             <p style={{ textAlign: 'center', width: "100%" }}>{isLoading ? "Loading..." : "-End of Gallery-"}</p>
-            <Lightbox items={gallery} index={gallIndex} setIndex={setIndex}></Lightbox>
+            <Lightbox items={gallery} index={gallIndex} setIndex={setIndex} maxSize={fullGallerySize}></Lightbox>
         </>
     )
 }

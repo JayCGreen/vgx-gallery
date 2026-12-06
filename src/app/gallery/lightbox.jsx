@@ -5,7 +5,7 @@ import PillBox from "../pillbox";
 import { X, Repeat } from "@deemlol/next-icons";
 
 
-export default function Lightbox({ items, index, setIndex }) {
+export default function Lightbox({ items, index, setIndex, maxSize }) {
     //const [lightboxIndex, setIndex] = useState(index);
     const [showInfo, setShowInfo] = useState(-1);
     const [position, setPosition] = useState();
@@ -31,7 +31,7 @@ export default function Lightbox({ items, index, setIndex }) {
             setPosition(change)
 
         }
-        if (!position && position !== 0){
+        if (!position && position !== 0) {
             document.getElementsByClassName("activeImg")[0]?.scrollIntoView({ behavior: "instant" });
         }
         document.getElementById("lightScroller")?.addEventListener("scrollend", handSwipe)
@@ -53,34 +53,35 @@ export default function Lightbox({ items, index, setIndex }) {
         return () => document.getElementsByClassName("lightScroller")[0]?.removeEventListener("scroll", handSwipe)
     }, [index, position])
 
+    function lightboxControls(i) {
+        return (
+            <div className={style.postControls}>
+
+                    <section>
+                        <span>{i+1}/{maxSize}</span>
+                    </section>
+                    <button style={{ width: "100%" }} onClick={() => setShowInfo(showInfo == i ? -1 : i)}><Repeat /></button>
+                    <button style={{ borderRadius: 100, display: "flex", justifyContent: "center", padding: "2px" }} onClick={() => {
+                        setIndex()
+                        setPosition()
+                    }}> <X /></button>
+
+            </div>
+        )
+    }
+
 
     return (<>
         {index != undefined ? <div className={style.lightbox}>
 
             <div className={style.lightScroller} id="lightScroller">
+
                 {items.map((post, i) => (
                     <div key={`lb_${post.postId}`} className={`${style.lightboxContent} ${i == index ? "activeImg" : ""}`} style={{ "--i": i }}>
                         <div className={`${style.lightItem} ${showInfo == i ? style.lightItemFlip : ""}`}>
                             <div className={style.lightItemFront}>
                                 <img className={style.lightboxImg} src={post.source}></img>
-                                {true ?
-
-                                    <div className={style.postInfo}>
-                                        {/*
-                                    <div className={style.postHeader}>
-                                        <h2>{post.title}</h2>
-                                        <p>{post.uploadDate?.split(" ")[0]}</p>
-                                    </div>
-                                    */}
-                                        <div style={{ width: "100%", display: "flex", gap: "2%" }}>
-                                            <button style={{ width: "100%" }} onClick={() => setShowInfo(showInfo == i ? -1 : i)}><Repeat /></button>
-                                            <button style={{ borderRadius: 100, display: "flex", justifyContent: "center", padding: "2px" }} onClick={() => {
-                                                setIndex()
-                                                setPosition()
-                                            }}> <X /></button>
-                                        </div>
-
-                                    </div> : null}
+                                {lightboxControls(i)}
 
                                 <div className={style.lightItemBack}>
                                     <div className={style.postInfo}>
@@ -95,10 +96,7 @@ export default function Lightbox({ items, index, setIndex }) {
                                         {post.tags?.length > 0 ? <div>
                                             <PillBox editable={false} group={post.tags}></PillBox>
                                         </div> : null}
-                                        <div style={{ width: "100%", display: "flex", gap: "2%" }}>
-                                            <button style={{ width: "100%" }} onClick={() => setShowInfo(showInfo == i ? -1 : i)}><Repeat /></button>
-                                            <button style={{ borderRadius: 100, display: "flex", justifyContent: "center", padding: "2px" }} onClick={() => setIndex()}> <X /></button>
-                                        </div>
+                                        {lightboxControls(i)}
                                     </div>
 
                                 </div>

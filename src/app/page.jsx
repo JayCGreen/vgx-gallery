@@ -32,6 +32,9 @@ export default function Landing() {
 
     return (
         <main>
+            <h2 style={{ width: "100%",  color: "var(--offblack)" }}>
+                Home of the smut artist VnderGraphx and their drawn perversions
+            </h2>
             <h3 style={{ width: "100%", textAlign: "center", color: "var(--background)" }}> - Main Menu - </h3>
             
             {/*<div>

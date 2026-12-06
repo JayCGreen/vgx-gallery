@@ -11,13 +11,14 @@ export default function NavMenu({collapse, mobileMenu}){
             label: "Home"
         },
         {
-            route: "/news",
-            label: "News"
-        },
-        {
             route:"/gallery",
             label: "Gallery"
         },
+        {
+            route: "/news",
+            label: "News"
+        }
+        
     ]
 
     return (<ul className={`${collapse ? style.collapse : ""} ${mobileMenu? style.mobileMenu : style.headerMenu}`}>
