@@ -8,7 +8,7 @@ export default async function Gallery({ searchParams }) {
     const filters = (await searchParams);
     const { env } = await getCloudflareContext({ async: true });
     var collection = (await env.vgx_feed.prepare(
-        "Select * FROM Collections"
+        "Select * FROM Collections where active = TRUE"
     ).run()).results;
     console.log("see me", collection)
     return (<main className={style.galleryContent}>

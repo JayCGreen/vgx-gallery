@@ -10,7 +10,7 @@ export async function GET(request) {
     function filterPosts(c, offset, limit) {
         var query = "SELECT Count(*) as count FROM Posts ";
         if (c) {
-            query += `JOIN CollectionPosts ON CollectionPosts.post = Posts.postId WHERE CollectionPosts.collection=${c} `;
+            query += `JOIN CollectionPosts ON CollectionPosts.post = Posts.postId JOIN Collections ON CollectionPosts.collection = Collections.collectionId WHERE Collections.slug='${c}' `;
         }
         return query;
     }
