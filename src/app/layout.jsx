@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-    title: "VnderGraphx",
+    title: "The VnderGraph",
     description: "Gallery Site for VnderGraphx",
 };
 
